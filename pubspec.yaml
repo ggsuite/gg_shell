@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
 
 dev_dependencies:
+  dna_ggsuite: ^3.0.0
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  helix: ^1.19.0
