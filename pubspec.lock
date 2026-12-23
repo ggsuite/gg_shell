@@ -296,17 +296,19 @@ packages:
   gg_router:
     dependency: "direct main"
     description:
-      path: "../gg_router"
-      relative: true
-    source: path
-    version: "4.1.0"
+      name: gg_router
+      sha256: "098b1739bb62862e80b6ee9cc28351403bc063dae21a4c867e2c4c7901c8b3d0"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.2.0"
   gg_shell_core:
     dependency: "direct main"
     description:
-      path: "../gg_shell_core"
-      relative: true
-    source: path
-    version: "0.0.1"
+      name: gg_shell_core
+      sha256: f61af72429437aef291fe2e2e25d739df89ef082cc76faad78eecd65a6d9dcae
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   gg_tree:
     dependency: "direct main"
     description:
@@ -326,17 +328,19 @@ packages:
   gg_tree_supply_chain:
     dependency: "direct main"
     description:
-      path: "../gg_tree_supply_chain"
-      relative: true
-    source: path
-    version: "0.0.1"
+      name: gg_tree_supply_chain
+      sha256: "42733bebd451457023294a2d942ee989556649a93a1e5ca04797d979c318dfca"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   gg_tree_undo:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_tree_undo"
-      relative: true
-    source: path
-    version: "0.0.1"
+      name: gg_tree_undo
+      sha256: "84e67b7ae3d8dd0c1f9f452c375fd70e8e5f5cebd49039d5cfc5e5aa31b7d8de"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   gg_value:
     dependency: "direct main"
     description:
