@@ -82,6 +82,14 @@ void main() {
       expect(runtime.appOf(at('/beds/taps')).prefix, 'beds/taps');
     });
 
+    test('takes values for the controls of an app put in while it runs', () {
+      runtime.apps.first.runtimeMount(at('/beds'), const Mount(_Dial()));
+      final dial = at('/beds/dial/angle');
+      expect(runtime.shell.setValue(dial, 400).isOk, isFalse);
+      expect(runtime.shell.setValue(dial, 90).isOk, isTrue);
+      expect(UiValue(dial).value, 90);
+    });
+
     test('an app inside another one uses the inputs of its host', () {
       const inner = Mount(TapsModule(), inputs: {'list': '>all'});
       final host = runtime.appOf(at('/taps'));
@@ -206,4 +214,29 @@ void main() {
       expect(runtime.supply.scope.isDisposed, isTrue);
     });
   });
+}
+
+/// An app with a kind of control nobody else has
+class _Dial extends AppModule {
+  const _Dial();
+
+  @override
+  String get key => 'dial';
+
+  @override
+  Tree<Json> buildUiTree() => Ui.app(
+    key,
+    label: 'Dial',
+    children: [
+      Ui.control('angle', kind: 'dial', label: 'Angle', value: '#angle'),
+    ],
+  );
+
+  @override
+  Map<String, ControlKind> get controls => {
+    'dial': ControlKind(
+      check: (_, value) => value is int && value < 360,
+      builder: (_, control) => Text(control.label),
+    ),
+  };
 }

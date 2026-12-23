@@ -16,7 +16,8 @@ import 'shell_storage.dart';
 /// Runs a shell as the whole app. The position is the address of the platform.
 class ShellApp extends StatefulWidget {
   /// Constructor
-  /// - [runtime] The app and everything it needs
+  /// - [runtime] The app and everything it needs. It must stay the same. Give
+  ///   the widget another key to run another one.
   /// - [look] How the shell looks. It can be replaced while the app runs.
   /// - [title] The name of the app, e.g. for the title of the window
   /// - [storage] Keeps the position across restarts. Null forgets it.

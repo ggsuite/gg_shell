@@ -49,10 +49,7 @@ class ShellRuntime {
       actions: _actions,
       languages: languages,
       texts: texts,
-      checks: {
-        ...uiControlChecks,
-        for (final MapEntry(:key, :value) in controls.entries) key: value.check,
-      },
+      checks: _checks,
     );
 
     scope = parentScope == null
@@ -164,6 +161,10 @@ class ShellRuntime {
 
   final Map<String, ShellAction> _actions;
 
+  /// Which values the kinds of controls take. The shell reads the same map, so
+  /// it also knows the kinds of an app that is mounted later.
+  final Map<String, ControlCheck> _checks = {...uiControlChecks};
+
   /// Is the scope one that was created in the scope of somebody else?
   late final bool _ownsScope;
 
@@ -187,6 +188,7 @@ class ShellRuntime {
 
     _collect('icon', module.icons, into: icons, by: module);
     _collect('control', module.controls, into: controls, by: module);
+    module.controls.forEach((id, kind) => _checks[id] = kind.check);
 
     for (final mount in module.mounts) {
       final path = [
