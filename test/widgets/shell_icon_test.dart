@@ -13,21 +13,8 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('ShellIcon takes the app first, then the look', (tester) async {
-    await show(tester);
+    runtime = await show(tester);
     final entry = OverlayEntry(
       builder: (_) => ShellScope(
         runtime: runtime,

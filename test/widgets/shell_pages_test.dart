@@ -13,19 +13,6 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   int water() => runtime.tree.childByPath('/beds').get<int>('#values/water');
 
   group('a place that shows what is behind it', () {
@@ -37,7 +24,7 @@ void main() {
     }
 
     testShell('lets a touch through where it is empty', (tester) async {
-      await show(
+      runtime = await show(
         tester,
         module: const TestGarden(showsBehind: true),
         at: '/beds/info',
@@ -48,14 +35,14 @@ void main() {
     });
 
     testShell('is not the default', (tester) async {
-      await show(tester, at: '/beds/info');
+      runtime = await show(tester, at: '/beds/info');
       await tapBehind(tester);
       expect(water(), 30);
     });
 
     testShell('may be an overlay as well', (tester) async {
       for (final (shows, expected) in [(false, 30), (true, 0)]) {
-        await show(
+        runtime = await show(
           tester,
           module: TestGarden(overlayShows: shows),
           at: '/beds',
@@ -71,7 +58,7 @@ void main() {
   });
 
   testShell('RegionOutlet shows the pages of a region', (tester) async {
-    await show(tester, at: '/editor');
+    runtime = await show(tester, at: '/editor');
     final outlet = find.byType(RegionOutlet);
     expect(outlet, findsOneWidget);
     PlacePage page() => tester.widget<PlacePage>(
@@ -84,7 +71,7 @@ void main() {
   });
 
   testShell('shows what was found over the pages', (tester) async {
-    await show(tester);
+    runtime = await show(tester);
     runtime.shell.run('search');
     await tester.pumpAndSettle();
     expect(find.textContaining('Found'), findsNothing);

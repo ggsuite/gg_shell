@@ -13,23 +13,10 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('HelpTarget follows the mouse and stays after a tap', (
     tester,
   ) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     String? focused() => runtime.shell.focused?.key;
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await mouse.addPointer(location: const Offset(700, 500));
