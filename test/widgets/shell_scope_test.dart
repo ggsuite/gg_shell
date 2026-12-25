@@ -14,21 +14,8 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('ShellContext gives access to the shell', (tester) async {
-    await show(tester);
+    runtime = await show(tester);
     final context = tester.element(find.text('Welcome'));
     expect(context.runtime, same(runtime));
     expect(context.look, const PlainLook());
@@ -40,7 +27,7 @@ void main() {
   testShell('TreeBuilder builds only when what it reads has changed', (
     tester,
   ) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     var builds = 0;
     final beds = runtime.tree.childByPath('/beds');
     final entry = OverlayEntry(

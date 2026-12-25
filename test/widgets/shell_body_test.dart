@@ -13,23 +13,10 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('escape closes a hint first, then what lies on top', (
     tester,
   ) async {
-    await show(tester, at: '/beds/info');
+    runtime = await show(tester, at: '/beds/info');
     tester
         .element(find.text('Info text'))
         .hints
@@ -48,7 +35,7 @@ void main() {
   });
 
   testShell('shows another language at once', (tester) async {
-    await show(tester);
+    runtime = await show(tester);
     expect(find.text('Garden'), findsOneWidget);
     runtime.shell.languages = ['de'];
     await tester.pumpAndSettle();

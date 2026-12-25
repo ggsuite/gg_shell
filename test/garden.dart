@@ -13,6 +13,8 @@ import 'package:gg_tree/gg_tree.dart';
 import 'package:gg_tree_supply_chain/gg_tree_supply_chain.dart';
 import 'package:supply_chain/supply_chain.dart';
 
+import '../example/gg_shell_example.dart';
+
 export '../example/gg_shell_example.dart' show PlainLook;
 
 /// Water taps: an app that is put into others, and needs a list from outside
@@ -224,6 +226,19 @@ class TestGarden extends AppModule {
       },
     ).addTo(app.scope);
   }
+}
+
+/// Shows [module] in the plain look, opens a place and waits
+Future<ShellRuntime> show(
+  WidgetTester tester, {
+  AppModule module = const TestGarden(),
+  String at = '/',
+}) async {
+  final runtime = ShellRuntime(module);
+  await tester.pumpWidget(ShellApp(runtime: runtime, look: const PlainLook()));
+  runtime.shell.navigate(at);
+  await tester.pumpAndSettle();
+  return runtime;
 }
 
 /// The supply chain checks for a few milliseconds whether nodes take too

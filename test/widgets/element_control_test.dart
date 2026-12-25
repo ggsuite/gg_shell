@@ -13,21 +13,8 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('ElementControl draws with the look or the app', (tester) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     expect(find.text('A note'), findsOneWidget);
     await tester.tap(find.text('Water: 30'));
     await tester.pumpAndSettle();
@@ -39,7 +26,7 @@ void main() {
   });
 
   testShell('ElementControl names a kind nobody can draw', (tester) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     runtime.tree.childByPath('/beds').addChildren([
       Ui.textField('t', label: 'T', value: '#t'),
     ]);
@@ -51,7 +38,7 @@ void main() {
   });
 
   testShell('ElementAction runs its action or says why not', (tester) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     await tester.tap(find.text('Dry out'));
     await tester.pumpAndSettle();
     expect(find.text('Water: 0'), findsOneWidget);

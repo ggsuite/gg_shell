@@ -15,23 +15,10 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('LiveRent rents slots while it is shown', (tester) async {
     Json? rents = rent(title: 'Live');
     late StateSetter rebuild;
-    await show(tester);
+    runtime = await show(tester);
     runtime.views['start'] = (_, _) => StatefulBuilder(
       builder: (_, setState) {
         rebuild = setState;

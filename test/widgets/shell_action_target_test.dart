@@ -12,21 +12,8 @@ import '../garden.dart';
 void main() {
   late ShellRuntime runtime;
 
-  Future<void> show(
-    WidgetTester tester, {
-    AppModule module = const TestGarden(),
-    String at = '/',
-  }) async {
-    runtime = ShellRuntime(module);
-    await tester.pumpWidget(
-      ShellApp(runtime: runtime, look: const PlainLook()),
-    );
-    runtime.shell.navigate(at);
-    await tester.pumpAndSettle();
-  }
-
   testShell('takes its reason away when it is removed', (tester) async {
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     await tester.tap(find.text('↶'));
     await tester.pumpAndSettle();
     final hints = tester.element(find.text('Water: 30')).hints;
@@ -39,7 +26,7 @@ void main() {
 
   testShell('is a button for a screen reader', (tester) async {
     final semantics = tester.ensureSemantics();
-    await show(tester, at: '/beds');
+    runtime = await show(tester, at: '/beds');
     expect(find.semantics.byLabel(RegExp('Undo')), findsOne);
     semantics.dispose();
   });

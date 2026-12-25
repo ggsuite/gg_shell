@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-25
+
+### Changed
+
+- Show the garden the same way in all tests
+
 ## 1.0.0 - 2026-12-23
 
 ### Added
