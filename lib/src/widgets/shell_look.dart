@@ -10,6 +10,7 @@ import 'package:gg_tree/gg_tree.dart';
 
 import '../app/app_module.dart';
 import '../app/shell_control.dart';
+import 'shell_steps.dart';
 
 // #############################################################################
 /// What the app widget of a platform needs to follow the address
@@ -58,6 +59,13 @@ abstract class ShellLook {
   // ...........................................................................
   /// Builds a place whose app has no view for it
   Widget buildPlace(BuildContext context, Tree<Json> place);
+
+  // ...........................................................................
+  /// Builds the page with all steps of a workflow. An app can use it for
+  /// whatever else the user goes through one after the other, e.g. files.
+  /// - [steps] Put a [ShellStepTarget] around what is drawn for each of them
+  Widget buildSteps(BuildContext context, List<ShellStep> steps) =>
+      ShellStepList(steps);
 
   // ...........................................................................
   /// The color behind the pages

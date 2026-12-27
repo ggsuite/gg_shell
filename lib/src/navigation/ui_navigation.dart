@@ -20,7 +20,7 @@ final uiRouteScheme = GgRouteScheme(
   },
   segmentOf: (node) => GgRouteScheme.kebabCase(node.key),
   isPage: (node) => UiNode(node).isPage,
-  isLayer: (node) => UiNode(node).isModal || UiNode(node).isOverlay,
+  isLayer: (node) => UiNode(node).isModal || UiNode(node).isClosable,
   addsHistoryEntry: (region) => region.data[UiKey.keepsHistory] != false,
 );
 
@@ -44,38 +44,32 @@ class UiNavigation extends UiPosition {
   @override
   bool openUri(Uri uri) {
     final before = root.uri;
+    final open = root.activeRegions;
     _errors.clear();
     root.navigateToUri(uri);
-    if (_errors.isEmpty) {
-      return true;
-    }
 
     // A link that leads nowhere must not take the user half the way
-    root.navigateToUri(before);
-    _errors.clear();
-    return false;
+    final exists = _errors.isEmpty;
+    if (!exists) {
+      root.navigateToUri(before);
+      _errors.clear();
+    }
+    _closeCovering(null, before: open);
+    return exists;
   }
 
   // ...........................................................................
   @override
   void open(Tree<Json> node) {
+    final before = root.activeRegions;
     root.navigateToTree(node);
-
-    // Who opens a place wants to see it. So no overlay may cover it.
-    final path = UiNode(node).upwards.toList();
-    for (final region in root.activeRegions) {
-      if (UiNode(region.tree).isOverlay && !path.contains(region.tree)) {
-        region.close();
-      }
-    }
+    _closeCovering(node, before: before);
   }
 
   // ...........................................................................
   @override
   void close(Tree<Json> node) {
-    final region = UiNode(node).upwards
-        .where((e) => UiNode(e).kind == UiKind.region)
-        .firstOrNull;
+    final region = UiNode(node).region;
     for (final active in root.activeRegions) {
       if (identical(active.tree, region)) {
         active.close();
@@ -88,4 +82,21 @@ class UiNavigation extends UiPosition {
   // ######################
 
   final List<GgRouteTreeNodeError> _errors = [];
+
+  // ...........................................................................
+  /// Closes what lies over [place], and what hangs on a place that was left
+  void _closeCovering(
+    Tree<Json>? place, {
+    required List<GgRouteTreeNode> before,
+  }) {
+    final covering = coveringRegions(
+      place,
+      before: before.map((region) => region.tree),
+    );
+    for (final region in {...before, ...root.activeRegions}) {
+      if (covering.contains(region.tree)) {
+        region.close();
+      }
+    }
+  }
 }
