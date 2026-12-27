@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 - 2026-12-27
+
+### Added
+
+- Show sheets over the region they hang on, in `ShellOutlet` or with
+`ShellSheets`
+- Show all steps of a workflow with `ShellLook.buildSteps` and `ShellStep`
+- Add `ShellTarget`, which says why a tap is not possible
+
+### Changed
+
+- Hand the back button of a phone over to the shell in a `ShellApp`
+
 ## 1.0.1 - 2026-12-25
 
 ### Changed

@@ -16,6 +16,7 @@
     "AppModule, Mount, HostModule, ShellRuntime: apps inside apps, icons and control kinds of modules",
     "ShellApp, ShellView: a shell as the whole app or as a view, several per process",
     "ShellLook, ShellControl, ElementControl: replaceable frame and controls; places that show what is behind",
+    "ShellOutlet, ShellSheets: pages from below over a region; ShellStep, buildSteps: all steps of a workflow; back button of a phone",
   ],
 
   // The repos this one depends on and the repos depending on it.
@@ -25,7 +26,7 @@
     "uses": {
       "gg_json": "Json, the type of all data in the UI tree",
       "gg_router": "GgRouteTreeNode.fromTree, regions, layers, GgRouteOutlet.coversBelow, GgRouterDelegate",
-      "gg_shell_core": "Shell, UiPosition, ShellSupply, schema of the UI tree",
+      "gg_shell_core": "Shell, UiPosition, ShellSupply, StepsPage, schema of the UI tree",
       "gg_tree": "Tree, change listeners",
       "gg_tree_supply_chain": "addTo: scopes of the mounted apps",
       "gg_value": "GgValue: the search text as a parameter of the route",

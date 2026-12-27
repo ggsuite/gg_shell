@@ -174,6 +174,15 @@ class MountedApp {
       }
     }
 
+    // The dots of a subtitle may run an action
+    if (data[UiSlot.subtitle] case final Json subtitle) {
+      data[UiSlot.subtitle] = _replace(
+        {...subtitle},
+        UiKey.action,
+        module.actions,
+      );
+    }
+
     if (data[UiSlot.search] case final Json search) {
       data[UiSlot.search] = _replace(
         {...search},

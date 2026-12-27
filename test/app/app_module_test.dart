@@ -45,6 +45,18 @@ void main() {
       expect(node.data['toolbar'], ['garden/taps:open', 'undo']);
       expect(node.data['navRight'], {'action': 'garden/taps:open'});
       expect(node.data['search'], {'tenant': 'garden/taps:filter'});
+
+      // The dots of a subtitle run an action, too
+      final page = Ui.page(
+        'files',
+        label: 'Files',
+        rents: rent(subtitle: {'progress': true, 'action': 'open'}),
+      );
+      app.adopt(page);
+      expect(page.data['subtitle'], {
+        'progress': true,
+        'action': 'garden/taps:open',
+      });
     });
 
     test('changes nothing in the outermost app', () {

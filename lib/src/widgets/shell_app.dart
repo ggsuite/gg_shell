@@ -8,12 +8,14 @@ import 'package:flutter/widgets.dart';
 import 'package:gg_router/gg_router.dart';
 
 import '../app/shell_runtime.dart';
+import 'shell_back.dart';
 import 'shell_body.dart';
 import 'shell_look.dart';
 import 'shell_storage.dart';
 
 // #############################################################################
-/// Runs a shell as the whole app. The position is the address of the platform.
+/// Runs a shell as the whole app. The position is the address of the platform,
+/// and the back button of a phone goes back in the shell.
 class ShellApp extends StatefulWidget {
   /// Constructor
   /// - [runtime] The app and everything it needs. It must stay the same. Give
@@ -116,7 +118,8 @@ class _AppBody extends StatelessWidget {
     return ShellBody(
       runtime: app.runtime,
       look: app.look,
-      wrap: app.wrap,
+      wrap: (context, screen) =>
+          ShellBack(child: app.wrap?.call(context, screen) ?? screen),
       autofocus: true,
     );
   }

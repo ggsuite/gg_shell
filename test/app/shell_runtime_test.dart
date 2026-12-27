@@ -143,6 +143,26 @@ void main() {
       expect(runtime.shell.run('workflow.next').isOk, isTrue);
     });
 
+    test('gives every workflow the page with all its steps', () async {
+      final page = StepsPage.of(at('/plan/setup'))!;
+      expect(
+        page.data[UiKey.label],
+        isA<Json>().having((e) => e['de'], 'de', 'Alle Schritte'),
+      );
+
+      // Also one that comes later
+      runtime.apps.first.runtimeMount(at('/editor'), const Mount(_Tour()));
+      final tour = at('/editor/tour/walk');
+      expect(StepsPage.of(tour), isNotNull);
+      runtime.shell.navigate(tour.path);
+      await settle();
+      expect(runtime.shell.run(StepsPage.action).isOk, isTrue);
+      expect(
+        runtime.shell.navigation.uri.queryParameters,
+        containsPair('walk-steps', 'all'),
+      );
+    });
+
     test('leads on when the step the user is at is skipped', () {
       runtime.shell
         ..navigate('/plan/setup/taps')
@@ -239,4 +259,28 @@ class _Dial extends AppModule {
       builder: (_, control) => Text(control.label),
     ),
   };
+}
+
+/// An app that is a workflow
+class _Tour extends AppModule {
+  const _Tour();
+
+  @override
+  String get key => 'tour';
+
+  @override
+  Tree<Json> buildUiTree() => Ui.app(
+    key,
+    label: 'Tour',
+    children: [
+      Ui.workflow(
+        'walk',
+        label: 'Walk',
+        steps: [
+          for (final key in ['start', 'end'])
+            Ui.step(key, label: key, help: key),
+        ],
+      ),
+    ],
+  );
 }

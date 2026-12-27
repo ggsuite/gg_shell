@@ -41,6 +41,7 @@ class ShellRuntime {
   }) : _actions = coreActionsOf(texts) {
     tree = _mount(module, prefix: '');
     module.createInputs().forEach(_connectOwnInput);
+    _addStepsPages(tree, texts);
 
     route = GgRouteTreeNode.fromTree(tree, scheme: uiRouteScheme);
     shell = Shell(
@@ -238,8 +239,18 @@ class ShellRuntime {
     );
     _connect(child, mount, hostPrefix: host.prefix);
     place.addChildren([child]);
+    _addStepsPages(child, shell.texts);
     apps.skip(count).toList().forEach(_start);
   }
+
+  // ...........................................................................
+  /// Gives the workflows of an app the page with all their steps
+  static void _addStepsPages(Tree<Json> app, ShellTexts texts) =>
+      StepsPage.addTo(
+        app,
+        label: texts[ShellText.allSteps],
+        help: texts[ShellText.allStepsHelp],
+      );
 
   // ...........................................................................
   void _connect(Tree<Json> child, Mount mount, {required String hostPrefix}) {
