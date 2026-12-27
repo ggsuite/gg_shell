@@ -19,7 +19,13 @@ void main() => runApp(
 );
 
 // #############################################################################
-/// An app: it describes its places and controls, and draws nothing
+/// An app: it describes its places and controls, and draws nothing.
+///
+/// It shows the three things that come from below:
+///
+/// - the tools, a sheet over the beds. Closing it keeps every change
+/// - the page with all steps of the workflow, a tap on the subtitle opens it
+/// - the dialog for a new plant, which the workflow opens over itself
 class GardenModule extends AppModule {
   /// Constructor
   const GardenModule();
@@ -48,10 +54,103 @@ class GardenModule extends AppModule {
             step: 10,
           ),
           Ui.toggle('mulch', label: 'Mulch', value: '#mulch'),
+          Ui.trigger('openTools', label: 'Tools', action: 'openTools'),
+          Ui.sheet(
+            'tools',
+            label: 'Tools',
+            children: [
+              Ui.page(
+                'shed',
+                label: 'Shed',
+                children: [
+                  Ui.toggle('rake', label: 'Rake', value: '#rake'),
+                  Ui.toggle('spade', label: 'Spade', value: '#spade'),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+      Ui.page(
+        'plan',
+        label: 'Plan',
+        undo: true,
+        values: {'plant': 'rose', 'days': 3},
+        children: [
+          Ui.workflow(
+            'season',
+            label: 'Season',
+            steps: [
+              Ui.step(
+                'plant',
+                label: 'Plant',
+                help: 'What shall grow?',
+                children: [
+                  Ui.element('chosen', label: 'Choose a plant'),
+                  Ui.trigger('new', label: 'New plant', action: 'newPlant'),
+                ],
+              ),
+              Ui.step(
+                'days',
+                label: 'Days',
+                help: 'How often do you water it?',
+                children: [
+                  Ui.number(
+                    'days',
+                    label: 'Days',
+                    value: '#days',
+                    min: 1,
+                    max: 7,
+                  ),
+                ],
+              ),
+              Ui.step('check', label: 'Check', help: 'Is all of it right?'),
+            ],
+          ),
+        ],
+      ),
+      // It hangs on the app, so every place can open the dialog in it
+      Ui.sheet(
+        'plants',
+        label: 'Plants',
+        children: [
+          Ui.dialog(
+            'plant',
+            label: 'New plant',
+            values: {'isTall': false},
+            onConfirm: 'nameOfPlant',
+            children: [Ui.toggle('tall', label: 'Tall', value: '#isTall')],
+          ),
         ],
       ),
     ],
   );
+
+  // ...........................................................................
+  @override
+  Map<String, ShellAction> get actions => {
+    'openTools': ShellAction(
+      icon: 'chevronLeft',
+      label: 'Tools',
+      run: (c) => c.shell.navigate('/beds/tools'),
+    ),
+    // The workflow stays below the dialog, and gets what it hands back
+    'newPlant': ShellAction(
+      icon: 'check',
+      label: 'New plant',
+      run: (c) => c.shell.openFlow(
+        c.shell.tree.childByPath('/plants/plant'),
+        onResult: (name) => c.place.set('/plan/#values/plant', name! as String),
+      ),
+    ),
+    'nameOfPlant': ShellAction(
+      icon: 'check',
+      label: 'Take it',
+      run: (c) => UiFlow(c.place).result = c.place.get<bool>('#values/isTall')
+          ? 'sunflower'
+          : 'daisy',
+    ),
+  };
 }
 
 // #############################################################################
@@ -74,7 +173,7 @@ class PlainLook extends ShellLook {
       );
 
   // ...........................................................................
-  /// The frame: the title between the corner buttons, then the pages
+  /// The frame: title and subtitle between the corner buttons, then the pages
   @override
   Widget buildFrame(BuildContext context, Widget pages) => ColoredBox(
     color: backgroundOf(context),
@@ -90,6 +189,10 @@ class PlainLook extends ShellLook {
                   path: 'slots/title',
                   builder: (_, title) => Text('$title'),
                 ),
+              ),
+              ShellNodeBuilder<Object?>(
+                path: 'slots/subtitle',
+                builder: (_, subtitle) => _subtitle(subtitle as Json?),
               ),
               ShellNodeBuilder<Object?>(
                 path: 'slots/toolbar',
@@ -167,6 +270,16 @@ class PlainLook extends ShellLook {
         style: TextStyle(fontSize: size, color: color),
       ),
   };
+
+  // ...........................................................................
+  /// The one of a workflow opens the page with all steps
+  Widget _subtitle(Json? subtitle) {
+    final text = Text(subtitle?['text'] as String? ?? '');
+    final action = subtitle?['action'] as Json?;
+    return action == null
+        ? text
+        : ShellActionTarget(action: action, child: text);
+  }
 
   // ...........................................................................
   Widget _button(String slot) => ShellNodeBuilder<Object?>(

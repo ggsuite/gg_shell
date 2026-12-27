@@ -33,7 +33,9 @@ flutter pub add gg_shell
 ## Usage
 
 An app is a module, and `ShellApp` runs it with a look. `PlainLook` is a small
-one of about 130 lines, in [the example](example/gg_shell_example.dart):
+one in [the example](example/gg_shell_example.dart). The example also shows a
+page from below, the page with all steps of a workflow, and a dialog over a
+workflow:
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -92,7 +94,8 @@ class GardenModule extends AppModule {
   one
 - `Navigator` is not there, so `showDialog` does not work. Describe a dialog
   as a place instead
-- The back button of Android is not connected
+- The back button of Android is connected in a `ShellApp` only. Around a
+  `ShellView` the app decides, e.g. with `Shell.back`
 - An app that was mounted while the host runs is not taken out again
 
 ## Documentation
@@ -111,12 +114,21 @@ class GardenModule extends AppModule {
 | draw the frame or the controls differently | `ShellLook`                      |
 | add an icon or a kind of control           | `icons`, `controls` of a module  |
 | let what is behind a dialog be touched     | `showsBehind: true` of its place |
+| let a page come from below                 | `Ui.sheet` of `gg_shell_core`    |
+| show sheets over an outlet of your own     | `ShellSheets`                    |
+| draw the steps of a workflow               | `buildSteps` of the look         |
+| list something else like steps, e.g. files | `context.look.buildSteps`        |
+| say why a tap is not possible              | `ShellTarget`                    |
 | add a language to the texts of the shell   | `texts` of `ShellRuntime`        |
 | find out what a look does not draw yet     | `missingInLook` in a test        |
 
 A `ShellView` owns neither the address of the platform nor its back button nor
 the window. It reports its position with `onUriChange`, and the app around it
 decides what happens with it.
+
+Every workflow with several steps gets a page that lists them, at
+`?<workflow>-steps=all`. The action `workflow.steps` opens it. The slot
+`subtitle` names that action, so a look can make a button of the subtitle.
 
 ## Status
 

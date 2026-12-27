@@ -2,14 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- Show sheets over the region they hang on, in `ShellOutlet` or with
+  `ShellSheets`
+- Show all steps of a workflow with `ShellLook.buildSteps` and `ShellStep`
+- Add `ShellTarget`, which says why a tap is not possible
+
 ### Changed
 
-- Show sheets, the page of all steps and go back
-
-ShellOutlet lets a sheet come from below within its region
-ShellLook.buildSteps draws the page with all steps of a workflow
-ShellApp hands the back button of a phone over to the shell
-ShellTarget and ShellStepTarget say why a tap is not possible
+- Hand the back button of a phone over to the shell in a `ShellApp`
 
 ## 1.0.1 - 2026-12-25
 
