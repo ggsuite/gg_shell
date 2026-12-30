@@ -25,6 +25,8 @@ found in the LICENSE file in the root of this package.
 - `ShellOutlet` shows a flow with `inPlace: true` from the first frame on, and
   takes it away with the first one after it was closed
 - What lies below is in use again at once, not after the time of a move
+- `ShellOutlet.moveLayer` is public. An outlet of your own hands it over as its
+  `layerTransition` and moves like the shell
 
 ## Menus of apps within apps
 
@@ -38,6 +40,11 @@ found in the LICENSE file in the root of this package.
   pinned field first, and leave the place with the second press
 - `LiveRent` hands over a menu, `searchIsPinned` and `searchCount` like every
   other slot. A view that knows how much it has found rents the count
+
+## Reasons
+
+- `ShellTarget` hands the reason why it cannot be used to a screen reader, as its
+  hint. Before, one had to tap it to hear it
 
 ## Dependency updates
 

@@ -46,7 +46,7 @@ class ShellOutlet extends StatelessWidget {
         duration: duration,
         curve: curve,
         builder: (context, node) => PlacePage(node.tree),
-        layerTransition: _showLayer,
+        layerTransition: moveLayer,
         coversBelow: (node) => !UiNode(node.tree).showsBehind,
         onMovingChange: (isMoving) {
           activity.setMoving(node, isMoving);
@@ -57,8 +57,10 @@ class ShellOutlet extends StatelessWidget {
   }
 
   // ...........................................................................
-  /// A child workflow or an overlay says itself where it comes from
-  static Widget _showLayer(
+  /// Shows a child workflow or an overlay the way it says itself: it comes
+  /// from below, from the top, or is there at once. It is the
+  /// `layerTransition` of an outlet, also of one of your own.
+  static Widget moveLayer(
     BuildContext context,
     GgRouteTransition transition,
     Widget child,
