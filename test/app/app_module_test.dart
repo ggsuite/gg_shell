@@ -57,6 +57,44 @@ void main() {
         'progress': true,
         'action': 'garden/taps:open',
       });
+
+      // So do the entries of a menu
+      final list = Ui.page(
+        'list',
+        label: 'List',
+        rents: rent(
+          menu: [
+            ['open', 'undo'],
+          ],
+          menuGlobal: [
+            ['open'],
+          ],
+        ),
+      );
+      app.adopt(list);
+      expect(list.data['menu'], [
+        ['garden/taps:open', 'undo'],
+      ]);
+      expect(list.data['menuGlobal'], [
+        ['garden/taps:open'],
+      ]);
+    });
+
+    test('makes the ids of a second menu unique as well', () {
+      const module = TapsModule();
+      final app = MountedApp(
+        module: module,
+        node: module.buildUiTree(),
+        prefix: 'taps',
+      );
+      const more = ShellAction(
+        icon: 'more',
+        label: 'More',
+        children: ['open', 'undo'],
+      );
+      expect(app.adoptAction(more).children, ['taps:open', 'undo']);
+      const plain = ShellAction(icon: 'x', label: 'X');
+      expect(app.adoptAction(plain), same(plain));
     });
 
     test('changes nothing in the outermost app', () {

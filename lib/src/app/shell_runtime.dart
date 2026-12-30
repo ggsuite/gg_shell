@@ -184,7 +184,9 @@ class ShellRuntime {
     apps.add(app);
 
     module.views.forEach((id, view) => views[app.id(id)] = view);
-    module.actions.forEach((id, action) => _actions[app.id(id)] = action);
+    module.actions.forEach(
+      (id, action) => _actions[app.id(id)] = app.adoptAction(action),
+    );
     module.searches.forEach((id, search) => searches[app.id(id)] = search);
 
     _collect('icon', module.icons, into: icons, by: module);
@@ -340,7 +342,9 @@ class ShellRuntime {
   // ...........................................................................
   void _initSearch() {
     query = route.findOrCreateParam<String>(name: 'q', seed: '');
-    shell.onQuery = (text) => query.value = text;
+    shell
+      ..onQuery = ((text) => query.value = text)
+      ..currentQuery = () => query.value;
   }
 
   // ...........................................................................

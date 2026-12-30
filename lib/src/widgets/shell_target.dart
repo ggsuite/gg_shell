@@ -120,6 +120,8 @@ class _ShellTargetState extends State<ShellTarget> {
   Widget build(BuildContext context) => Semantics(
     label: widget.label,
     value: widget.value,
+    // Nobody has to tap it to hear why it cannot be used
+    hint: widget.isEnabled ? null : widget.reason,
     button: true,
     enabled: widget.isEnabled,
     selected: widget.isSelected,

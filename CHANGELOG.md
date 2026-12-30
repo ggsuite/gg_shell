@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-12-30
+
+### Added
+
+- Show a flow with `inPlace` at once, and take it away at once
+- Add `ShellOutlet.moveLayer` for outlets of your own
+- Tell a screen reader why a `ShellTarget` cannot be used
+- Make the ids in menus and second menus of mounted apps unique
+- Tell the shell what is typed into the search field
+
 ## 1.1.0 - 2026-12-27
 
 ### Added

@@ -46,7 +46,7 @@ class ShellOutlet extends StatelessWidget {
         duration: duration,
         curve: curve,
         builder: (context, node) => PlacePage(node.tree),
-        layerTransition: _slideLayer,
+        layerTransition: moveLayer,
         coversBelow: (node) => !UiNode(node.tree).showsBehind,
         onMovingChange: (isMoving) {
           activity.setMoving(node, isMoving);
@@ -57,14 +57,35 @@ class ShellOutlet extends StatelessWidget {
   }
 
   // ...........................................................................
-  /// A child workflow or an overlay says itself where it comes from
-  static Widget _slideLayer(
+  /// Shows a child workflow or an overlay the way it says itself: it comes
+  /// from below, from the top, or is there at once. It is the
+  /// `layerTransition` of an outlet, also of one of your own.
+  static Widget moveLayer(
     BuildContext context,
     GgRouteTransition transition,
     Widget child,
-  ) => UiNode(transition.node.tree).comesFromTop
-      ? GgRouteOutlet.slideFromTop(context, transition, child)
-      : GgRouteOutlet.slideFromBottom(context, transition, child);
+  ) => switch (UiNode(transition.node.tree)) {
+    UiNode(comesInPlace: true) => _showAtOnce(transition, child),
+    UiNode(comesFromTop: true) => GgRouteOutlet.slideFromTop(
+      context,
+      transition,
+      child,
+    ),
+    _ => GgRouteOutlet.slideFromBottom(context, transition, child),
+  };
+
+  // ...........................................................................
+  /// The layer is there from the first frame on, and gone with the first one
+  /// after it was closed
+  static Widget _showAtOnce(GgRouteTransition transition, Widget child) =>
+      AnimatedBuilder(
+        animation: transition.entering,
+        builder: (context, child) => Offstage(
+          offstage: transition.entering.status == AnimationStatus.reverse,
+          child: child,
+        ),
+        child: child,
+      );
 }
 
 // #############################################################################

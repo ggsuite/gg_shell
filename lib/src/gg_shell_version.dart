@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `gg_shell` package.
-const String ggShellVersion = '1.1.0';
+const String ggShellVersion = '1.2.0';

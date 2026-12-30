@@ -1,6 +1,6 @@
 name: gg_shell
 description: "An app shell for Flutter without a look: independent apps plug into one shell with parallel regions, workflows, undo and help. A look draws it."
-version: 1.1.0
+version: 1.2.0
 repository: https://github.com/ggsuite/gg_shell.git
 
 environment:
@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   gg_json: ^4.3.0
   gg_router: ^4.2.0
-  gg_shell_core: ^1.4.0
+  gg_shell_core: ^1.5.0
   gg_tree: ^2.9.0
   gg_tree_supply_chain: ^1.0.0
   gg_value: ^1.8.0

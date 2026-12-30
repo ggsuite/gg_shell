@@ -17,10 +17,12 @@ void main() {
 
   int water() => runtime.tree.childByPath('/beds').get<int>('#values/water');
   String uri() => '${runtime.shell.navigation.uri}';
-  Finder page(String path) => find.byWidgetPredicate(
-    (widget) => widget is PlacePage && widget.place.path == path,
-    description: 'page $path',
-  );
+  Finder page(String path, {bool skipOffstage = true}) =>
+      find.byWidgetPredicate(
+        (widget) => widget is PlacePage && widget.place.path == path,
+        description: 'page $path',
+        skipOffstage: skipOffstage,
+      );
   const box = '/beds/area/tools/box';
 
   // Opens or closes something, and starts the move
@@ -56,6 +58,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(page(box), findsNothing);
       expect(uri(), '/beds?plants=rose&area=overview');
+    });
+
+    testShell('shows a flow without a move, and takes it away', (tester) async {
+      runtime = await showGreenhouse(tester, at: '/plan');
+      const flow = '/plan/tidy';
+      final plan = tester.getRect(page('/plan'));
+
+      await begin(tester, () => runtime.shell.navigate(flow));
+      expect(tester.getRect(page(flow)), plan);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.getRect(page(flow)), plan);
+      await tester.pumpAndSettle();
+
+      await begin(tester, () => runtime.shell.run('flow.cancel'));
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(page(flow), findsNothing);
+      expect(page('/plan').hitTestable(), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(page(flow, skipOffstage: false), findsNothing);
     });
 
     testShell('takes only what the sheet covers out of use', (tester) async {

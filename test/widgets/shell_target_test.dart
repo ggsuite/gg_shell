@@ -67,8 +67,14 @@ void main() {
     });
 
     testShell('says why it cannot, as long as that holds', (tester) async {
+      final semantics = tester.ensureSemantics();
       final runtime = ShellRuntime(const TestGarden());
       final hints = await pump(tester, runtime, reason: 'No power');
+      expect(
+        tester.getSemantics(find.byType(ShellTarget)),
+        isSemantics(label: 'Bell', hint: 'No power', isEnabled: false),
+      );
+      semantics.dispose();
       await tester.tap(find.byType(ShellTarget));
       expect(hints.hint?.text, 'No power');
       expect(taps, 0);
