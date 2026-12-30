@@ -148,6 +148,12 @@ class MountedApp {
   /// created while the app runs.
   Tree<Json> adopt(Tree<Json> nodes) => nodes..visit((e) => _adopt(e.data));
 
+  // ...........................................................................
+  /// Makes the ids unique an action opens a second menu with
+  ShellAction adoptAction(ShellAction action) => action.children.isEmpty
+      ? action
+      : action.withChildren(_actionIds(action.children));
+
   // ######################
   // Private
   // ######################
@@ -167,10 +173,12 @@ class MountedApp {
 
     for (final slot in [UiSlot.toolbar, UiSlot.toolbarGlobal]) {
       if (data[slot] case final List<dynamic> ids) {
-        data[slot] = [
-          for (final local in ids.cast<String>())
-            module.actions.containsKey(local) ? id(local) : local,
-        ];
+        data[slot] = _actionIds(ids);
+      }
+    }
+    for (final slot in [UiSlot.menu, UiSlot.menuGlobal]) {
+      if (data[slot] case final List<dynamic> groups) {
+        data[slot] = [for (final ids in groups) _actionIds(ids as List)];
       }
     }
 
@@ -191,6 +199,12 @@ class MountedApp {
       );
     }
   }
+
+  // ...........................................................................
+  List<String> _actionIds(List<dynamic> ids) => [
+    for (final local in ids.cast<String>())
+      module.actions.containsKey(local) ? id(local) : local,
+  ];
 
   // ...........................................................................
   /// Ids the app does not define belong to the shell. They stay as they are.

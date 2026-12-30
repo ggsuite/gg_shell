@@ -15,7 +15,7 @@
   "domain": [
     "AppModule, Mount, HostModule, ShellRuntime: apps inside apps, icons and control kinds of modules",
     "ShellApp, ShellView: a shell as the whole app or as a view, several per process",
-    "ShellLook, ShellControl, ElementControl: replaceable frame and controls; places that show what is behind",
+    "ShellLook, ShellControl, ElementControl: replaceable frame and controls; places that show what is behind; flows without a move",
     "ShellOutlet, ShellSheets: pages from below over a region; ShellStep, buildSteps: all steps of a workflow; back button of a phone",
   ],
 

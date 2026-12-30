@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Show flows without a move, and menus of mounted apps
+
+Show a flow with `inPlace` at once, and take it away at once
+Make the ids in menus and second menus of mounted apps unique
+Tell the shell what is typed into the search field
+
 ## 1.1.0 - 2026-12-27
 
 ### Added

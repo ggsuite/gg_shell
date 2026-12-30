@@ -96,6 +96,7 @@ class Greenhouse extends AppModule {
             label: 'Notes',
             children: [Ui.page('all', label: 'All notes')],
           ),
+          Ui.dialog('tidy', label: 'Tidy up', inPlace: true),
         ],
       ),
       Ui.sheet(

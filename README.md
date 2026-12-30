@@ -114,6 +114,7 @@ class GardenModule extends AppModule {
 | draw the frame or the controls differently | `ShellLook`                      |
 | add an icon or a kind of control           | `icons`, `controls` of a module  |
 | let what is behind a dialog be touched     | `showsBehind: true` of its place |
+| show a dialog without a move               | `inPlace: true` of its place     |
 | let a page come from below                 | `Ui.sheet` of `gg_shell_core`    |
 | show sheets over an outlet of your own     | `ShellSheets`                    |
 | draw the steps of a workflow               | `buildSteps` of the look         |
